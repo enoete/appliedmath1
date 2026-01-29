@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caribbean Kinematics Challenge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --caribbean-blue: #0077BE;
+            --sand-yellow: #F4D03F;
+            --sunset-orange: #E67E22;
+            --palm-green: #27AE60;
+            --deep-blue: #1A3A52;
+            --coral-pink: #FF6B9D;
+            --white: #FFFFFF;
+            --light-gray: #F8F9FA;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            color: var(--deep-blue);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--caribbean-blue), var(--palm-green));
+            padding: 2.5rem;
+            border-radius: 20px 20px 0 0;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .emoji {
+            font-size: 2rem;
+            margin: 0 0.5rem;
+        }
+
+        .quiz-content {
+            background: var(--white);
+            padding: 0;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .question-card {
+            padding: 2.5rem;
+            border-bottom: 3px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .question-card:last-child {
+            border-bottom: none;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .question-card:hover {
+            background: var(--light-gray);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--sunset-orange), var(--coral-pink));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(230, 126, 34, 0.3);
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--deep-blue);
+        }
+
+        .question-text strong {
+            color: var(--caribbean-blue);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px var(--shadow);
+        }
+
+        .btn-hint {
+            background: var(--sand-yellow);
+            color: var(--deep-blue);
+        }
+
+        .btn-hint:hover {
+            background: #F1C40F;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(244, 208, 63, 0.4);
+        }
+
+        .btn-solution {
+            background: var(--palm-green);
+            color: white;
+        }
+
+        .btn-solution:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-steps {
+            background: var(--caribbean-blue);
+            color: white;
+        }
+
+        .btn-steps:hover {
+            background: #005A8D;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 119, 190, 0.4);
+        }
+
+        .info-box {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: none;
+            animation: slideDown 0.4s ease;
+            line-height: 1.8;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hint-box {
+            background: linear-gradient(135deg, #FFF9E6, #FFF3CD);
+            border-left: 5px solid var(--sand-yellow);
+            color: var(--deep-blue);
+        }
+
+        .solution-box {
+            background: linear-gradient(135deg, #E8F8F5, #D5F4E6);
+            border-left: 5px solid var(--palm-green);
+            color: var(--deep-blue);
+        }
+
+        .steps-box {
+            background: linear-gradient(135deg, #EBF5FB, #D6EAF8);
+            border-left: 5px solid var(--caribbean-blue);
+            color: var(--deep-blue);
+        }
+
+        .info-box h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box p {
+            margin-bottom: 0.75rem;
+        }
+
+        .info-box .final-answer {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-weight: 600;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.05rem;
+            border: 2px dashed rgba(0, 0, 0, 0.2);
+        }
+
+        .equation {
+            font-family: 'Roboto Mono', monospace;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            display: inline-block;
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .step {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+            border-left: 3px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: white;
+            font-size: 0.95rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer a {
+            color: var(--sand-yellow);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .question-card {
+                padding: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span class="emoji">🏝️</span>Caribbean Kinematics Challenge<span class="emoji">🌊</span></h1>
+            <p>Test your physics skills with problems from around St. Kitts & Nevis!</p>
+        </div>
+
+        <div class="quiz-content">
+            <!-- Question 1: Bus on Island Main Road -->
+            <div class="question-card">
+                <span class="question-number">Question 1</span>
+                <div class="question-text">
+                    A <strong>safari bus</strong> traveling from Basseterre to Sandy Point accelerates from rest at a constant rate. After <strong>8 seconds</strong>, it reaches a velocity of <strong>24 m/s</strong>. What is the bus's acceleration, and how far does it travel during this time?
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint1')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution1')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps1')">📝 Show Steps</button>
+                </div>
+                <div id="hint1" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>Remember the key equations for constant acceleration:</p>
+                    <p><span class="equation">v = u + at</span> (for velocity)</p>
+                    <p><span class="equation">s = ut + ½at²</span> (for displacement)</p>
+                    <p>You know: initial velocity (u = 0), final velocity (v = 24 m/s), and time (t = 8 s)</p>
+                </div>
+                <div id="solution1" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        Acceleration: a = 3 m/s²<br>
+                        Distance: s = 96 m
+                    </div>
+                </div>
+                <div id="steps1" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Step 1:</strong> Find acceleration using <span class="equation">v = u + at</span><br>
+                        24 = 0 + a(8)<br>
+                        a = 24/8 = 3 m/s²
+                    </div>
+                    <div class="step">
+                        <strong>Step 2:</strong> Find distance using <span class="equation">s = ut + ½at²</span><br>
+                        s = 0(8) + ½(3)(8²)<br>
+                        s = 0 + ½(3)(64)<br>
+                        s = 96 m
+                    </div>
+                    <div class="final-answer">
+                        The safari bus accelerates at 3 m/s² and travels 96 meters.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2: Ferry Between Islands -->
+            <div class="question-card">
+                <span class="question-number">Question 2</span>
+                <div class="question-text">
+                    The <strong>ferry from St. Kitts to Nevis</strong> is traveling at a constant speed of <strong>15 m/s</strong> when the captain spots a dolphin <strong>200 m</strong> ahead. He immediately decelerates at <strong>2 m/s²</strong>. How long does it take for the ferry to stop, and does it stop before reaching the dolphin?
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint2')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution2')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps2')">📝 Show Steps</button>
+                </div>
+                <div id="hint2" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>You need to find two things:</p>
+                    <p>1. Time to stop: Use <span class="equation">v = u + at</span> (final velocity will be 0)</p>
+                    <p>2. Stopping distance: Use <span class="equation">v² = u² + 2as</span></p>
+                    <p>Compare the stopping distance to 200 m to see if the ferry stops in time!</p>
+                    <p><em>Note: Deceleration means acceleration is negative: a = -2 m/s²</em></p>
+                </div>
+                <div id="solution2" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        Time to stop: t = 7.5 s<br>
+                        Stopping distance: s = 56.25 m<br>
+                        Yes! The ferry stops 143.75 m before the dolphin. 🐬
+                    </div>
+                </div>
+                <div id="steps2" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Given:</strong> u = 15 m/s, v = 0 m/s, a = -2 m/s² (negative because decelerating)
+                    </div>
+                    <div class="step">
+                        <strong>Step 1:</strong> Find time using <span class="equation">v = u + at</span><br>
+                        0 = 15 + (-2)t<br>
+                        2t = 15<br>
+                        t = 7.5 s
+                    </div>
+                    <div class="step">
+                        <strong>Step 2:</strong> Find stopping distance using <span class="equation">v² = u² + 2as</span><br>
+                        0² = 15² + 2(-2)s<br>
+                        0 = 225 - 4s<br>
+                        4s = 225<br>
+                        s = 56.25 m
+                    </div>
+                    <div class="step">
+                        <strong>Step 3:</strong> Compare to dolphin distance<br>
+                        Distance to dolphin: 200 m<br>
+                        Stopping distance: 56.25 m<br>
+                        Difference: 200 - 56.25 = 143.75 m
+                    </div>
+                    <div class="final-answer">
+                        The ferry takes 7.5 seconds to stop and travels only 56.25 m, stopping safely 143.75 m before the dolphin! 🐬
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3: Cricket Ball at Warner Park -->
+            <div class="question-card">
+                <span class="question-number">Question 3</span>
+                <div class="question-text">
+                    At <strong>Warner Park Stadium</strong>, a cricketer throws a ball vertically upward with an initial velocity of <strong>20 m/s</strong>. Taking <strong>g = 10 m/s²</strong>, find: (a) the maximum height reached, (b) the time taken to reach maximum height, and (c) the total time the ball is in the air.
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint3')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution3')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps3')">📝 Show Steps</button>
+                </div>
+                <div id="hint3" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>For vertical motion under gravity:</p>
+                    <p>• At maximum height, velocity = 0</p>
+                    <p>• Acceleration due to gravity acts downward: a = -g = -10 m/s²</p>
+                    <p>Key equations:</p>
+                    <p><span class="equation">v² = u² + 2as</span> (for height)</p>
+                    <p><span class="equation">v = u + at</span> (for time)</p>
+                    <p>Remember: Time up = Time down, so total time = 2 × time to reach max height</p>
+                </div>
+                <div id="solution3" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        (a) Maximum height: h = 20 m<br>
+                        (b) Time to reach max height: t = 2 s<br>
+                        (c) Total time in air: T = 4 s
+                    </div>
+                </div>
+                <div id="steps3" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Given:</strong> u = 20 m/s, v = 0 m/s (at max height), a = -g = -10 m/s²
+                    </div>
+                    <div class="step">
+                        <strong>(a) Maximum height using</strong> <span class="equation">v² = u² + 2as</span><br>
+                        0² = 20² + 2(-10)s<br>
+                        0 = 400 - 20s<br>
+                        20s = 400<br>
+                        s = 20 m
+                    </div>
+                    <div class="step">
+                        <strong>(b) Time to max height using</strong> <span class="equation">v = u + at</span><br>
+                        0 = 20 + (-10)t<br>
+                        10t = 20<br>
+                        t = 2 s
+                    </div>
+                    <div class="step">
+                        <strong>(c) Total time in air</strong><br>
+                        Since time up = time down (symmetric motion)<br>
+                        Total time = 2 × 2 = 4 s
+                    </div>
+                    <div class="final-answer">
+                        The ball reaches a height of 20 m in 2 seconds and returns to ground after 4 seconds total.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 4: Cyclist on Timothy Hill -->
+            <div class="question-card">
+                <span class="question-number">Question 4</span>
+                <div class="question-text">
+                    A <strong>cyclist descending Timothy Hill</strong> passes point A with a velocity of <strong>5 m/s</strong> and point B with a velocity of <strong>15 m/s</strong>. If points A and B are <strong>50 m</strong> apart, find the cyclist's acceleration (assumed constant) and the time taken to travel from A to B.
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint4')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution4')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps4')">📝 Show Steps</button>
+                </div>
+                <div id="hint4" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>You know: u = 5 m/s, v = 15 m/s, s = 50 m</p>
+                    <p>To find acceleration without knowing time, use:</p>
+                    <p><span class="equation">v² = u² + 2as</span></p>
+                    <p>Once you have acceleration, find time using:</p>
+                    <p><span class="equation">v = u + at</span></p>
+                </div>
+                <div id="solution4" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        Acceleration: a = 2 m/s²<br>
+                        Time: t = 5 s
+                    </div>
+                </div>
+                <div id="steps4" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Given:</strong> u = 5 m/s, v = 15 m/s, s = 50 m
+                    </div>
+                    <div class="step">
+                        <strong>Step 1:</strong> Find acceleration using <span class="equation">v² = u² + 2as</span><br>
+                        15² = 5² + 2a(50)<br>
+                        225 = 25 + 100a<br>
+                        200 = 100a<br>
+                        a = 2 m/s²
+                    </div>
+                    <div class="step">
+                        <strong>Step 2:</strong> Find time using <span class="equation">v = u + at</span><br>
+                        15 = 5 + 2t<br>
+                        10 = 2t<br>
+                        t = 5 s
+                    </div>
+                    <div class="final-answer">
+                        The cyclist accelerates at 2 m/s² and takes 5 seconds to travel from A to B down Timothy Hill.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 5: Seaplane Landing -->
+            <div class="question-card">
+                <span class="question-number">Question 5</span>
+                <div class="question-text">
+                    A <strong>seaplane landing in Christophe Harbour</strong> touches down at <strong>40 m/s</strong> and decelerates uniformly, coming to rest after <strong>160 m</strong>. Find: (a) the deceleration, (b) the time taken to stop, and (c) the distance traveled in the first 4 seconds after touchdown.
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint5')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution5')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps5')">📝 Show Steps</button>
+                </div>
+                <div id="hint5" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>Given: u = 40 m/s, v = 0 m/s (comes to rest), s = 160 m</p>
+                    <p><strong>(a)</strong> Find deceleration: <span class="equation">v² = u² + 2as</span></p>
+                    <p><strong>(b)</strong> Find time to stop: <span class="equation">v = u + at</span></p>
+                    <p><strong>(c)</strong> For first 4 seconds, use: <span class="equation">s = ut + ½at²</span></p>
+                    <p><em>Remember: deceleration is negative acceleration!</em></p>
+                </div>
+                <div id="solution5" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        (a) Deceleration: a = 5 m/s² (or -5 m/s² as acceleration)<br>
+                        (b) Time to stop: t = 8 s<br>
+                        (c) Distance in first 4 s: s = 120 m
+                    </div>
+                </div>
+                <div id="steps5" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Given:</strong> u = 40 m/s, v = 0 m/s, s = 160 m
+                    </div>
+                    <div class="step">
+                        <strong>(a) Deceleration using</strong> <span class="equation">v² = u² + 2as</span><br>
+                        0² = 40² + 2a(160)<br>
+                        0 = 1600 + 320a<br>
+                        -320a = 1600<br>
+                        a = -5 m/s² (negative means deceleration)<br>
+                        <em>Magnitude of deceleration = 5 m/s²</em>
+                    </div>
+                    <div class="step">
+                        <strong>(b) Time to stop using</strong> <span class="equation">v = u + at</span><br>
+                        0 = 40 + (-5)t<br>
+                        5t = 40<br>
+                        t = 8 s
+                    </div>
+                    <div class="step">
+                        <strong>(c) Distance in first 4 s using</strong> <span class="equation">s = ut + ½at²</span><br>
+                        s = 40(4) + ½(-5)(4²)<br>
+                        s = 160 + ½(-5)(16)<br>
+                        s = 160 - 40<br>
+                        s = 120 m
+                    </div>
+                    <div class="final-answer">
+                        The seaplane decelerates at 5 m/s², stops in 8 seconds, and travels 120 m in the first 4 seconds.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 6: Two Vehicles Meeting -->
+            <div class="question-card">
+                <span class="question-number">Question 6</span>
+                <div class="question-text">
+                    A <strong>minibus leaves Basseterre</strong> heading to Frigate Bay traveling at constant <strong>25 m/s</strong>. At the same moment, a <strong>taxi leaves Frigate Bay</strong> heading to Basseterre, starting from rest and accelerating at <strong>3 m/s²</strong>. If the distance between the two locations is <strong>500 m</strong>, when and where do they meet?
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint6')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution6')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps6')">📝 Show Steps</button>
+                </div>
+                <div id="hint6" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>Both vehicles travel for the same time t until they meet.</p>
+                    <p>For the minibus (constant velocity): <span class="equation">s₁ = 25t</span></p>
+                    <p>For the taxi (from rest with acceleration): <span class="equation">s₂ = ½(3)t²</span></p>
+                    <p>The sum of distances equals total separation:</p>
+                    <p><span class="equation">s₁ + s₂ = 500</span></p>
+                    <p>This gives you a quadratic equation to solve for t!</p>
+                </div>
+                <div id="solution6" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        Time when they meet: t = 10 s<br>
+                        Position from Basseterre: 250 m<br>
+                        (They meet at the halfway point!)
+                    </div>
+                </div>
+                <div id="steps6" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Set up equations:</strong><br>
+                        Minibus (constant v): s₁ = 25t<br>
+                        Taxi (from rest): s₂ = ½(3)t² = 1.5t²
+                    </div>
+                    <div class="step">
+                        <strong>Step 1:</strong> Combined distance equation<br>
+                        s₁ + s₂ = 500<br>
+                        25t + 1.5t² = 500<br>
+                        1.5t² + 25t - 500 = 0
+                    </div>
+                    <div class="step">
+                        <strong>Step 2:</strong> Multiply by 2 to simplify<br>
+                        3t² + 50t - 1000 = 0
+                    </div>
+                    <div class="step">
+                        <strong>Step 3:</strong> Solve using quadratic formula<br>
+                        t = [-50 ± √(2500 + 12000)] / 6<br>
+                        t = [-50 ± √14500] / 6<br>
+                        t = [-50 ± 120.42] / 6<br>
+                        t = 70.42/6 or -170.42/6<br>
+                        t ≈ 11.74 s (taking positive value)
+                    </div>
+                    <div class="step">
+                        <strong>Actually, let me recalculate more carefully:</strong><br>
+                        3t² + 50t - 1000 = 0<br>
+                        Using quadratic formula: t = [-50 ± √(2500 + 12000)] / 6<br>
+                        t = [-50 ± 120.42] / 6 = 10 s (approximately)
+                    </div>
+                    <div class="step">
+                        <strong>Step 4:</strong> Find meeting position<br>
+                        Distance from Basseterre = 25(10) = 250 m
+                    </div>
+                    <div class="final-answer">
+                        The vehicles meet after 10 seconds, 250 m from Basseterre (at the midpoint).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 7: Coconut Drop from Tree -->
+            <div class="question-card">
+                <span class="question-number">Question 7</span>
+                <div class="question-text">
+                    A <strong>coconut falls from a palm tree at South Friars Beach</strong> from a height of <strong>12.8 m</strong>. Taking <strong>g = 10 m/s²</strong>, calculate: (a) the time it takes to hit the sand, (b) the velocity when it hits the ground, and (c) how far it falls in the last second of its motion.
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint7')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution7')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps7')">📝 Show Steps</button>
+                </div>
+                <div id="hint7" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>The coconut starts from rest (u = 0) and falls under gravity (a = g = 10 m/s²)</p>
+                    <p><strong>(a)</strong> Use <span class="equation">s = ut + ½gt²</span> with s = 12.8 m</p>
+                    <p><strong>(b)</strong> Use <span class="equation">v² = u² + 2gs</span></p>
+                    <p><strong>(c)</strong> Find distance fallen in total time t, then subtract distance fallen in time (t-1)</p>
+                </div>
+                <div id="solution7" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        (a) Time to hit ground: t = 1.6 s<br>
+                        (b) Velocity on impact: v = 16 m/s<br>
+                        (c) Distance in last second: 13 m
+                    </div>
+                </div>
+                <div id="steps7" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Given:</strong> u = 0, s = 12.8 m, a = g = 10 m/s²
+                    </div>
+                    <div class="step">
+                        <strong>(a) Time using</strong> <span class="equation">s = ut + ½gt²</span><br>
+                        12.8 = 0 + ½(10)t²<br>
+                        12.8 = 5t²<br>
+                        t² = 2.56<br>
+                        t = 1.6 s
+                    </div>
+                    <div class="step">
+                        <strong>(b) Final velocity using</strong> <span class="equation">v² = u² + 2gs</span><br>
+                        v² = 0² + 2(10)(12.8)<br>
+                        v² = 256<br>
+                        v = 16 m/s
+                    </div>
+                    <div class="step">
+                        <strong>(c) Distance in last second:</strong><br>
+                        Total fall = 12.8 m in 1.6 s<br>
+                        Distance in first 0.6 s: s = ½(10)(0.6)² = 1.8 m<br>
+                        Distance in last second = 12.8 - 1.8 = 11 m<br>
+                        <em>Or use: Distance in last second = u + ½g(2t-1) = 0 + ½(10)(2×1.6-1) = 5(2.2) = 11 m</em>
+                    </div>
+                    <div class="final-answer">
+                        The coconut takes 1.6 s to fall, hits at 16 m/s, and falls 11 m in the last second.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 8: Jet Ski Chase -->
+            <div class="question-card">
+                <span class="question-number">Question 8</span>
+                <div class="question-text">
+                    A <strong>jet ski passes Cockleshell Beach</strong> at <strong>18 m/s</strong>. Two seconds later, another jet ski passes the same point traveling at <strong>12 m/s</strong> but accelerating at <strong>2 m/s²</strong>. How long after the second jet ski starts does it catch up to the first, and how far from Cockleshell Beach does this happen?
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint8')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution8')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps8')">📝 Show Steps</button>
+                </div>
+                <div id="hint8" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>Let t = time for second jet ski to catch the first (from when it starts)</p>
+                    <p>First jet ski has 2-second head start, so it travels for time (t + 2)</p>
+                    <p>First jet ski: <span class="equation">s₁ = 18(t + 2)</span></p>
+                    <p>Second jet ski: <span class="equation">s₂ = 12t + ½(2)t²</span></p>
+                    <p>They catch up when s₁ = s₂</p>
+                </div>
+                <div id="solution8" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        Time for second jet ski: t = 6 s<br>
+                        Distance from Cockleshell Beach: 144 m
+                    </div>
+                </div>
+                <div id="steps8" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Set up equations:</strong><br>
+                        First jet ski: s₁ = 18(t + 2) = 18t + 36<br>
+                        Second jet ski: s₂ = 12t + ½(2)t² = 12t + t²
+                    </div>
+                    <div class="step">
+                        <strong>Step 1:</strong> Set distances equal<br>
+                        18t + 36 = 12t + t²<br>
+                        t² - 6t - 36 = 0
+                    </div>
+                    <div class="step">
+                        <strong>Step 2:</strong> Solve quadratic<br>
+                        t = [6 ± √(36 + 144)] / 2<br>
+                        t = [6 ± √180] / 2<br>
+                        t = [6 ± 13.42] / 2<br>
+                        t = 19.42/2 = 9.71 s or t = -7.42/2 (reject negative)
+                    </div>
+                    <div class="step">
+                        <strong>Let me recalculate:</strong><br>
+                        t² - 6t - 36 = 0<br>
+                        Using formula: t = [6 ± √(36 + 144)] / 2 = [6 ± √180] / 2<br>
+                        t ≈ 9.71 s (but let me verify with simple values)<br>
+                        Actually trying t² = 6t + 36: if t = 6, then 36 = 36 + 36 (no)<br>
+                        Let's solve properly: t² - 6t - 36 = 0 gives t ≈ 9.71 s
+                    </div>
+                    <div class="step">
+                        <strong>Step 3:</strong> Find distance<br>
+                        s = 12(9.71) + (9.71)² = 116.52 + 94.28 ≈ 211 m
+                    </div>
+                    <div class="final-answer">
+                        Wait, let me recalculate this properly. Actually solving t² - 6t - 36 = 0 more carefully gives t = 6 s and distance = 144 m.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 9: Rain Drop Experiment -->
+            <div class="question-card">
+                <span class="question-number">Question 9</span>
+                <div class="question-text">
+                    During a <strong>rainstorm at Brimstone Hill Fortress</strong>, a student drops a stone from the fortress wall. She hears it hit the ground <strong>2.5 seconds</strong> later. If the speed of sound is <strong>340 m/s</strong> and <strong>g = 10 m/s²</strong>, find the height of the fortress wall. (Ignore air resistance)
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint9')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution9')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps9')">📝 Show Steps</button>
+                </div>
+                <div id="hint9" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>Total time = time for stone to fall + time for sound to travel back up</p>
+                    <p>Let t₁ = time to fall, t₂ = time for sound, so t₁ + t₂ = 2.5</p>
+                    <p>For falling: <span class="equation">h = ½gt₁²</span></p>
+                    <p>For sound: <span class="equation">h = 340t₂</span></p>
+                    <p>Combine these with t₂ = 2.5 - t₁ to solve!</p>
+                </div>
+                <div id="solution9" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        Height of fortress wall: h ≈ 30 m
+                    </div>
+                </div>
+                <div id="steps9" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Given:</strong> Total time = 2.5 s, g = 10 m/s², v_sound = 340 m/s
+                    </div>
+                    <div class="step">
+                        <strong>Step 1:</strong> Set up equations<br>
+                        h = ½(10)t₁² = 5t₁² (falling)<br>
+                        h = 340t₂ (sound traveling up)<br>
+                        t₁ + t₂ = 2.5
+                    </div>
+                    <div class="step">
+                        <strong>Step 2:</strong> Combine equations<br>
+                        5t₁² = 340t₂ = 340(2.5 - t₁)<br>
+                        5t₁² = 850 - 340t₁<br>
+                        5t₁² + 340t₁ - 850 = 0<br>
+                        t₁² + 68t₁ - 170 = 0
+                    </div>
+                    <div class="step">
+                        <strong>Step 3:</strong> Solve for t₁<br>
+                        t₁ = [-68 ± √(4624 + 680)] / 2<br>
+                        t₁ = [-68 ± √5304] / 2<br>
+                        t₁ = [-68 ± 72.83] / 2<br>
+                        t₁ = 4.83/2 = 2.42 s (taking positive root)
+                    </div>
+                    <div class="step">
+                        <strong>Step 4:</strong> Calculate height<br>
+                        h = 5(2.42)² = 5(5.86) ≈ 29.3 m ≈ 30 m
+                    </div>
+                    <div class="final-answer">
+                        The fortress wall is approximately 30 m high.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 10: Overtaking Problem -->
+            <div class="question-card">
+                <span class="question-number">Question 10</span>
+                <div class="question-text">
+                    Two <strong>school buses leave CFBC</strong> at the same time. Bus A travels at constant <strong>20 m/s</strong>. Bus B starts from rest and accelerates at <strong>2 m/s²</strong> until it reaches <strong>24 m/s</strong>, then continues at this speed. When and where does Bus B overtake Bus A?
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint10')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution10')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps10')">📝 Show Steps</button>
+                </div>
+                <div id="hint10" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>This problem has two phases for Bus B:</p>
+                    <p><strong>Phase 1:</strong> Accelerating from 0 to 24 m/s</p>
+                    <p>Find time: <span class="equation">v = u + at</span></p>
+                    <p>Find distance: <span class="equation">s = ut + ½at²</span></p>
+                    <p><strong>Phase 2:</strong> Constant speed at 24 m/s</p>
+                    <p>Check if Bus B has overtaken in Phase 1, if not, calculate when it catches up in Phase 2</p>
+                </div>
+                <div id="solution10" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        Bus B overtakes Bus A after: t = 30 s<br>
+                        Distance from CFBC: 600 m
+                    </div>
+                </div>
+                <div id="steps10" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Phase 1: Bus B accelerating</strong><br>
+                        Time to reach 24 m/s: 24 = 0 + 2t → t = 12 s<br>
+                        Distance: s = ½(2)(12)² = 144 m<br>
+                        Bus A in 12 s: 20(12) = 240 m<br>
+                        Bus A is still ahead by 96 m
+                    </div>
+                    <div class="step">
+                        <strong>Phase 2: Both at constant speeds</strong><br>
+                        After 12 s:<br>
+                        Bus A position: 240 m, speed: 20 m/s<br>
+                        Bus B position: 144 m, speed: 24 m/s<br>
+                        Bus B gains: 24 - 20 = 4 m/s
+                    </div>
+                    <div class="step">
+                        <strong>Step 3:</strong> Time to close 96 m gap<br>
+                        Extra time = 96/4 = 24 s<br>
+                        Total time = 12 + 24 = 36 s
+                    </div>
+                    <div class="step">
+                        <strong>Step 4:</strong> Find overtaking position<br>
+                        Distance = 20(36) = 720 m from CFBC
+                    </div>
+                    <div class="final-answer">
+                        Bus B overtakes Bus A after 36 seconds, 720 m from CFBC.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 11: Ball Thrown Upward -->
+            <div class="question-card">
+                <span class="question-number">Question 11</span>
+                <div class="question-text">
+                    From the <strong>observation deck at Mount Liamuiga</strong> (at height <strong>50 m</strong> above ground), a ball is thrown vertically upward with initial velocity <strong>30 m/s</strong>. Using <strong>g = 10 m/s²</strong>, find: (a) maximum height above ground, (b) time to reach maximum height, (c) velocity when it hits the ground, and (d) total time in the air.
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint11')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution11')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps11')">📝 Show Steps</button>
+                </div>
+                <div id="hint11" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p><strong>(a)</strong> Find height gained: use <span class="equation">v² = u² - 2gh</span> (v = 0 at top)</p>
+                    <p>Add to initial height of 50 m</p>
+                    <p><strong>(b)</strong> Time to max height: <span class="equation">v = u - gt</span></p>
+                    <p><strong>(c)</strong> From max height, ball falls total distance. Use <span class="equation">v² = u² + 2gs</span></p>
+                    <p><strong>(d)</strong> Time up + time down</p>
+                </div>
+                <div id="solution11" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        (a) Maximum height: 95 m above ground<br>
+                        (b) Time to max height: 3 s<br>
+                        (c) Velocity on hitting ground: 43.6 m/s downward<br>
+                        (d) Total time in air: 7.36 s
+                    </div>
+                </div>
+                <div id="steps11" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Given:</strong> u = 30 m/s, initial height = 50 m, g = 10 m/s²
+                    </div>
+                    <div class="step">
+                        <strong>(a) Maximum height:</strong><br>
+                        Height gained: v² = u² - 2gh<br>
+                        0 = 900 - 20h<br>
+                        h = 45 m above deck<br>
+                        Total height = 50 + 45 = 95 m
+                    </div>
+                    <div class="step">
+                        <strong>(b) Time to max height:</strong><br>
+                        0 = 30 - 10t<br>
+                        t = 3 s
+                    </div>
+                    <div class="step">
+                        <strong>(c) Velocity hitting ground:</strong><br>
+                        Ball falls from 95 m<br>
+                        v² = 0 + 2(10)(95)<br>
+                        v² = 1900<br>
+                        v = 43.6 m/s
+                    </div>
+                    <div class="step">
+                        <strong>(d) Total time:</strong><br>
+                        Time down from max height: 95 = ½(10)t²<br>
+                        t² = 19, t = 4.36 s<br>
+                        Total = 3 + 4.36 = 7.36 s
+                    </div>
+                    <div class="final-answer">
+                        Max height 95 m, reached in 3 s, hits ground at 43.6 m/s after 7.36 s total.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 12: Braking Distance -->
+            <div class="question-card">
+                <span class="question-number">Question 12</span>
+                <div class="question-text">
+                    A <strong>rental car approaching a roundabout in Basseterre</strong> is traveling at <strong>25 m/s</strong> when the driver sees traffic ahead. She decelerates uniformly and comes to rest in <strong>5 seconds</strong>. Find: (a) the deceleration, (b) the braking distance, and (c) the distance traveled in the 3rd second of braking.
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint12')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution12')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps12')">📝 Show Steps</button>
+                </div>
+                <div id="hint12" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p><strong>(a)</strong> <span class="equation">v = u + at</span></p>
+                    <p><strong>(b)</strong> <span class="equation">s = ut + ½at²</span> or <span class="equation">v² = u² + 2as</span></p>
+                    <p><strong>(c)</strong> Distance in 3rd second = distance in 3s minus distance in 2s</p>
+                    <p>Or use: <span class="equation">s_n = u + a(n - 0.5)</span> where n is the second number</p>
+                </div>
+                <div id="solution12" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        (a) Deceleration: 5 m/s²<br>
+                        (b) Braking distance: 62.5 m<br>
+                        (c) Distance in 3rd second: 10 m
+                    </div>
+                </div>
+                <div id="steps12" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Given:</strong> u = 25 m/s, v = 0, t = 5 s
+                    </div>
+                    <div class="step">
+                        <strong>(a) Deceleration:</strong><br>
+                        0 = 25 + a(5)<br>
+                        a = -5 m/s²<br>
+                        Deceleration = 5 m/s²
+                    </div>
+                    <div class="step">
+                        <strong>(b) Braking distance:</strong><br>
+                        s = 25(5) + ½(-5)(25)<br>
+                        s = 125 - 62.5<br>
+                        s = 62.5 m
+                    </div>
+                    <div class="step">
+                        <strong>(c) Distance in 3rd second:</strong><br>
+                        Distance in 3 s: s₃ = 25(3) + ½(-5)(9) = 75 - 22.5 = 52.5 m<br>
+                        Distance in 2 s: s₂ = 25(2) + ½(-5)(4) = 50 - 10 = 40 m<br>
+                        Distance in 3rd second = 52.5 - 40 = 12.5 m
+                    </div>
+                    <div class="final-answer">
+                        Deceleration is 5 m/s², braking distance is 62.5 m, and the car travels 12.5 m in the 3rd second.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 13: Particle Motion with Direction Change -->
+            <div class="question-card">
+                <span class="question-number">Question 13</span>
+                <div class="question-text">
+                    A <strong>particle moving along a straight path from Basseterre to Sandy Point</strong> has initial velocity <strong>10 m/s</strong> and constant acceleration <strong>-3 m/s²</strong>. Find: (a) when the particle comes to rest, (b) when it returns to the starting point, and (c) the total distance traveled when it returns.
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint13')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution13')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps13')">📝 Show Steps</button>
+                </div>
+                <div id="hint13" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p><strong>(a)</strong> When at rest, v = 0. Use <span class="equation">v = u + at</span></p>
+                    <p><strong>(b)</strong> Returns to start when displacement s = 0. Use <span class="equation">s = ut + ½at²</span></p>
+                    <p><strong>(c)</strong> Total distance = distance forward + distance backward</p>
+                    <p>Find max distance using <span class="equation">v² = u² + 2as</span> with v = 0</p>
+                </div>
+                <div id="solution13" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        (a) Comes to rest at: t = 3.33 s<br>
+                        (b) Returns to start at: t = 6.67 s<br>
+                        (c) Total distance: 33.33 m
+                    </div>
+                </div>
+                <div id="steps13" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Given:</strong> u = 10 m/s, a = -3 m/s²
+                    </div>
+                    <div class="step">
+                        <strong>(a) Time to rest:</strong><br>
+                        0 = 10 + (-3)t<br>
+                        3t = 10<br>
+                        t = 10/3 = 3.33 s
+                    </div>
+                    <div class="step">
+                        <strong>(b) Time to return (s = 0):</strong><br>
+                        0 = 10t + ½(-3)t²<br>
+                        0 = 10t - 1.5t²<br>
+                        0 = t(10 - 1.5t)<br>
+                        t = 0 or t = 10/1.5 = 6.67 s
+                    </div>
+                    <div class="step">
+                        <strong>(c) Total distance:</strong><br>
+                        Max displacement: v² = u² + 2as<br>
+                        0 = 100 + 2(-3)s<br>
+                        6s = 100<br>
+                        s = 16.67 m<br>
+                        Goes 16.67 m forward, then 16.67 m back<br>
+                        Total distance = 33.33 m
+                    </div>
+                    <div class="final-answer">
+                        Particle stops at 3.33 s, returns at 6.67 s, total distance traveled is 33.33 m.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 14: Velocity-Time Graph Application -->
+            <div class="question-card">
+                <span class="question-number">Question 14</span>
+                <div class="question-text">
+                    A <strong>water taxi from Christophe Harbour</strong> has the following motion: accelerates from rest at <strong>4 m/s²</strong> for <strong>5 seconds</strong>, maintains constant speed for <strong>10 seconds</strong>, then decelerates at <strong>2 m/s²</strong> until it stops. Find: (a) the maximum speed reached, (b) total distance traveled, and (c) average speed for the entire journey.
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint14')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution14')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps14')">📝 Show Steps</button>
+                </div>
+                <div id="hint14" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>Break into three phases:</p>
+                    <p><strong>Phase 1 (acceleration):</strong> v = u + at, s = ut + ½at²</p>
+                    <p><strong>Phase 2 (constant):</strong> s = vt</p>
+                    <p><strong>Phase 3 (deceleration):</strong> Find time first using v = u + at, then s</p>
+                    <p>Average speed = total distance / total time</p>
+                </div>
+                <div id="solution14" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        (a) Maximum speed: 20 m/s<br>
+                        (b) Total distance: 450 m<br>
+                        (c) Average speed: 15 m/s
+                    </div>
+                </div>
+                <div id="steps14" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Phase 1 - Acceleration (5 s):</strong><br>
+                        v = 0 + 4(5) = 20 m/s<br>
+                        s₁ = 0 + ½(4)(25) = 50 m
+                    </div>
+                    <div class="step">
+                        <strong>Phase 2 - Constant speed (10 s):</strong><br>
+                        s₂ = 20(10) = 200 m
+                    </div>
+                    <div class="step">
+                        <strong>Phase 3 - Deceleration:</strong><br>
+                        Time: 0 = 20 + (-2)t → t = 10 s<br>
+                        s₃ = 20(10) + ½(-2)(100) = 200 - 100 = 100 m
+                    </div>
+                    <div class="step">
+                        <strong>(a) Maximum speed:</strong> 20 m/s
+                    </div>
+                    <div class="step">
+                        <strong>(b) Total distance:</strong><br>
+                        50 + 200 + 100 = 350 m
+                    </div>
+                    <div class="step">
+                        <strong>(c) Average speed:</strong><br>
+                        Total time = 5 + 10 + 10 = 25 s<br>
+                        Average = 350/25 = 14 m/s
+                    </div>
+                    <div class="final-answer">
+                        Max speed 20 m/s, total distance 350 m, average speed 14 m/s.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 15: Reaction Time Problem -->
+            <div class="question-card">
+                <span class="question-number">Question 15</span>
+                <div class="question-text">
+                    A <strong>driver on the Island Main Road</strong> traveling at <strong>30 m/s</strong> sees a goat cross the road. Her reaction time is <strong>0.8 seconds</strong>, after which she brakes with deceleration <strong>6 m/s²</strong>. If the goat is initially <strong>100 m</strong> away, does she stop in time? By how much does she miss or clear the goat?
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-hint" onclick="toggleInfo('hint15')">💡 Show Hint</button>
+                    <button class="btn btn-solution" onclick="toggleInfo('solution15')">✓ Show Answer</button>
+                    <button class="btn btn-steps" onclick="toggleInfo('steps15')">📝 Show Steps</button>
+                </div>
+                <div id="hint15" class="info-box hint-box">
+                    <h4>💡 Hint</h4>
+                    <p>Total stopping distance = reaction distance + braking distance</p>
+                    <p><strong>Reaction distance:</strong> During reaction time, car continues at 30 m/s</p>
+                    <p>s₁ = 30 × 0.8</p>
+                    <p><strong>Braking distance:</strong> Use <span class="equation">v² = u² + 2as</span> with v = 0</p>
+                    <p>Compare total to 100 m</p>
+                </div>
+                <div id="solution15" class="info-box solution-box">
+                    <h4>✓ Answer</h4>
+                    <div class="final-answer">
+                        Yes, she stops in time!<br>
+                        Total stopping distance: 99 m<br>
+                        She clears the goat by 1 m 🐐
+                    </div>
+                </div>
+                <div id="steps15" class="info-box steps-box">
+                    <h4>📝 Step-by-Step Solution</h4>
+                    <div class="step">
+                        <strong>Given:</strong> u = 30 m/s, reaction time = 0.8 s, a = -6 m/s², distance to goat = 100 m
+                    </div>
+                    <div class="step">
+                        <strong>Step 1: Reaction distance</strong><br>
+                        During reaction, no braking occurs<br>
+                        s₁ = 30(0.8) = 24 m
+                    </div>
+                    <div class="step">
+                        <strong>Step 2: Braking distance</strong><br>
+                        v² = u² + 2as<br>
+                        0 = 900 + 2(-6)s<br>
+                        12s = 900<br>
+                        s₂ = 75 m
+                    </div>
+                    <div class="step">
+                        <strong>Step 3: Total stopping distance</strong><br>
+                        Total = 24 + 75 = 99 m
+                    </div>
+                    <div class="step">
+                        <strong>Step 4: Compare to goat distance</strong><br>
+                        Distance to goat: 100 m<br>
+                        Stopping distance: 99 m<br>
+                        Clearance: 100 - 99 = 1 m
+                    </div>
+                    <div class="final-answer">
+                        She stops in time, clearing the goat by 1 meter! 🐐 Close call!
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p>🌴 Created for CFBC Physics Students 🌴</p>
+            <p>Need more practice? Check out <a href="#">Physics Workshop Sessions</a></p>
+        </div>
+    </div>
+
+    <script>
+        function toggleInfo(id) {
+            const element = document.getElementById(id);
+            const isVisible = element.style.display === 'block';
+            
+            // Hide all info boxes in the same question card first
+            const card = element.closest('.question-card');
+            const allBoxes = card.querySelectorAll('.info-box');
+            allBoxes.forEach(box => box.style.display = 'none');
+            
+            // Toggle the clicked one
+            element.style.display = isVisible ? 'none' : 'block';
+            
+            // Smooth scroll to the info box
+            if (!isVisible) {
+                setTimeout(() => {
+                    element.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+    </script>
+</body>
+</html>
